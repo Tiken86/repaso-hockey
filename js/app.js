@@ -111,19 +111,21 @@
   }
 
   /* ---------- QUIZ ---------- */
+  // baraja las opciones salvo en las preguntas "fijo" (opciones tipo "b y c son correctas" u "Opción A")
+  function makeItem(p, temaTitle) {
+    var opts = p.fijo ? p.opts.slice() : shuffle(p.opts);
+    return {
+      q: p.q,
+      opts: opts,
+      correctIdx: opts.indexOf(p.opts[p.a]),
+      exp: p.exp,
+      tema: temaTitle,
+      src: p.src,
+      img: p.img,
+    };
+  }
   function buildItems(preguntas, temaTitle) {
-    // baraja preguntas y, dentro de cada una, las opciones
-    return shuffle(preguntas).map(function (p) {
-      var correctText = p.opts[p.a];
-      var opts = shuffle(p.opts);
-      return {
-        q: p.q,
-        opts: opts,
-        correctIdx: opts.indexOf(correctText),
-        exp: p.exp,
-        tema: temaTitle,
-      };
-    });
+    return shuffle(preguntas).map(function (p) { return makeItem(p, temaTitle); });
   }
 
   function startTemaQuiz() {
@@ -138,18 +140,18 @@
     renderQuestion();
   }
 
-  function startExam() {
+  function startExam(soloReales, todas) {
     var pool = [];
     TEMAS.forEach(function (t) {
-      t.preguntas.forEach(function (p) { pool.push({ p: p, tema: t.titulo }); });
+      t.preguntas.forEach(function (p) {
+        if (!soloReales || p.src) pool.push({ p: p, tema: t.titulo });
+      });
     });
-    var picked = shuffle(pool).slice(0, 20);
-    var items = picked.map(function (o) {
-      var correctText = o.p.opts[o.p.a];
-      var opts = shuffle(o.p.opts);
-      return { q: o.p.q, opts: opts, correctIdx: opts.indexOf(correctText), exp: o.p.exp, tema: o.tema };
-    });
-    quiz = { items: items, idx: 0, correct: 0, answers: [], source: "exam", retry: startExam };
+    pool = shuffle(pool);
+    if (!todas) pool = pool.slice(0, 20);
+    var items = pool.map(function (o) { return makeItem(o.p, o.tema); });
+    quiz = { items: items, idx: 0, correct: 0, answers: [], source: "exam",
+             retry: function () { startExam(soloReales, todas); } };
     show("view-quiz");
     renderQuestion();
   }
@@ -159,8 +161,16 @@
     var n = quiz.items.length;
     $("qcounter").textContent = (quiz.idx + 1) + "/" + n;
     $("qbar").style.width = ((quiz.idx) / n * 100) + "%";
-    $("qtema").textContent = it.tema;
+    $("qtema").textContent = it.tema + (it.src ? "  ·  " + it.src : "");
     $("qtext").textContent = it.q;
+    var imgBox = $("qimg");
+    imgBox.innerHTML = "";
+    (it.img || []).forEach(function (src) {
+      var im = el("img");
+      im.src = src; im.alt = "";
+      imgBox.appendChild(im);
+    });
+    imgBox.hidden = !(it.img && it.img.length);
 
     var box = $("qopts");
     box.innerHTML = "";
@@ -206,7 +216,8 @@
 
     var fb = $("qfeedback");
     fb.className = "feedback show " + (ok ? "ok" : "no");
-    fb.innerHTML = '<span class="fb-tag">' + (ok ? "✓ Correcto. " : "✗ Incorrecto. ") + "</span>" + it.exp;
+    fb.innerHTML = '<span class="fb-tag">' + (ok ? "✓ Correcto. " : "✗ Incorrecto. ") + "</span>" +
+      (it.exp || (ok ? "" : "La correcta es: <b>" + it.opts[it.correctIdx] + "</b>"));
 
     $("qskip").hidden = true;
     $("qnext").disabled = false;
@@ -280,7 +291,9 @@
     if (t) {
       var a = t.dataset.action;
       if (a === "enter") { renderHome(); show("view-home"); }
-      else if (a === "exam") startExam();
+      else if (a === "exam") startExam(false);
+      else if (a === "simulacro") startExam(true);
+      else if (a === "todas") startExam(false, true);
       else if (a === "home") { renderHome(); show("view-home"); }
       else if (a === "start") startTemaQuiz();
       else if (a === "quitQuiz") quitQuiz();
@@ -304,5 +317,13 @@
   }
 
   /* ---------- init ---------- */
+  var nTotal = 0, nReales = 0;
+  TEMAS.forEach(function (t) {
+    nTotal += t.preguntas.length;
+    t.preguntas.forEach(function (p) { if (p.src) nReales++; });
+  });
+  $("chipTotal").textContent = nTotal + " preguntas";
+  $("simCount").textContent = "20 de " + nReales + " preguntas reales · nota tipo examen";
+  $("todasCount").textContent = nTotal + " preguntas de todos los temas mezcladas";
   renderHome();
 })();

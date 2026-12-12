@@ -12,7 +12,9 @@ Web tipo app móvil para repasar la asignatura mediante tests. Contenido extraí
 7. Diseño de Tareas
 8. Reglamento y Adaptaciones
 
-Modos: **test por tema**, **examen aleatorio** (20 preguntas con nota tipo examen: +0,3 acierto / −0,1 fallo / 0 en blanco), **modo estudio** (fichas clave) y guardado de progreso/mejor marca en el navegador. Sin preguntas de historia, fechas, pesos ni hockey sala.
+Además, `js/extra.js` añade 82 preguntas de exámenes anteriores y de los tests de clase 26-27 (algunas con imagen, en `img/`). Lo genera `generar-app.js` desde el banco del examen; no se edita a mano.
+
+Modos: **test por tema**, **simulacro con preguntas de examen** (20 de las de `extra.js`), **todas las preguntas** (todos los temas mezclados), **examen aleatorio** (20 preguntas con nota tipo examen: +0,3 acierto / −0,1 fallo / 0 en blanco), **modo estudio** (fichas clave) y guardado de progreso/mejor marca en el navegador. Sin preguntas de historia, fechas, pesos ni hockey sala.
 
 ## Probar en local
 Abre `index.html` en el navegador. (Si algo no carga, sirve la carpeta con un servidor local: `python -m http.server` y entra en `http://localhost:8000`.)
