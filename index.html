@@ -66,38 +66,40 @@
           <p id="globalSub" class="hero-sub">Empieza tu primer test</p>
         </div>
 
-        <button class="big-btn solid" data-action="exam">
-          <span class="big-btn-ico">🎯</span>
-          <span class="big-btn-txt">
-            <strong>Examen aleatorio</strong>
-            <small>20 preguntas · nota tipo examen</small>
-          </span>
-          <span class="chev">›</span>
-        </button>
+        <div class="modos">
+          <button class="big-btn solid" data-action="simulacro">
+            <span class="big-btn-ico">📝</span>
+            <span class="big-btn-txt">
+              <strong>Simulacro de examen</strong>
+              <small id="simCount">20 preguntas de exámenes y tests de clase</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
 
-        <button class="big-btn solid" data-action="simulacro">
-          <span class="big-btn-ico">📝</span>
-          <span class="big-btn-txt">
-            <strong>Simulacro con preguntas de examen</strong>
-            <small id="simCount">exámenes anteriores y tests de clase</small>
-          </span>
-          <span class="chev">›</span>
-        </button>
+          <button class="big-btn card" data-action="exam">
+            <span class="big-btn-ico">🎯</span>
+            <span class="big-btn-txt">
+              <strong>Examen aleatorio</strong>
+              <small>20 preguntas de todo el temario</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
 
-        <button class="big-btn solid" data-action="todas">
-          <span class="big-btn-ico">📚</span>
-          <span class="big-btn-txt">
-            <strong>Todas las preguntas</strong>
-            <small id="todasCount">todos los temas mezclados</small>
-          </span>
-          <span class="chev">›</span>
-        </button>
+          <button class="big-btn card" data-action="todas">
+            <span class="big-btn-ico">📚</span>
+            <span class="big-btn-txt">
+              <strong>Todas las preguntas</strong>
+              <small id="todasCount">todos los temas mezclados</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
+        </div>
 
         <h2 class="section-title">Temas</h2>
         <div id="temaList" class="tema-list"></div>
 
         <button class="reset-link" data-action="reset">Reiniciar progreso</button>
-        <p class="footer-note">Material: Sesiones 1–5 · TecnoCampus · UPF</p>
+        <p class="footer-note">Curso 2026-27 · TecnoCampus · UPF</p>
       </div>
     </section>
 
@@ -137,7 +139,7 @@
       </div>
       <div class="quiz-foot">
         <div id="qfeedback" class="feedback"></div>
-        <button id="qskip" class="big-btn ghost full skip">Saltar (en blanco)</button>
+        <button id="qskip" class="skip">Saltar (en blanco)</button>
         <button id="qnext" class="big-btn solid full" disabled>Siguiente</button>
       </div>
     </section>

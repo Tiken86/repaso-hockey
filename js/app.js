@@ -234,9 +234,8 @@
     var pct = Math.round(quiz.correct / n * 100);
     var blanks = quiz.answers.filter(function (a) { return a.blank; }).length;
     var wrong = n - quiz.correct - blanks;
-    // nota tipo examen: +0,3 acierto, -0,1 fallo, 0 en blanco (no baja de 0)
-    var notaRaw = quiz.correct * 0.3 - wrong * 0.1;
-    var nota = Math.max(0, notaRaw);
+    // nota sobre 10 con la regla del examen: un fallo resta un tercio de acierto (+0,3 / −0,1), en blanco 0
+    var nota = Math.max(0, (quiz.correct - wrong / 3) / n * 10);
 
     if (quiz.source === "tema") {
       var s = state.temas[quiz.temaId] || { attempts: 0, best: 0 };
@@ -248,7 +247,7 @@
     }
 
     $("resultScore").textContent = quiz.correct + "/" + n;
-    $("resultPct").textContent = pct + "%  ·  Nota: " + nota.toFixed(1) + (blanks ? "  ·  " + blanks + " en blanco" : "");
+    $("resultPct").textContent = pct + "%  ·  Nota: " + nota.toFixed(1).replace(".", ",") + "/10" + (blanks ? "  ·  " + blanks + " en blanco" : "");
     var emoji, msg;
     if (pct >= 90) { emoji = "🏆"; msg = "¡Dominas el tema! Listo para el examen."; }
     else if (pct >= 70) { emoji = "🎉"; msg = "Muy bien. Repasa los fallos y a por el 100%."; }
@@ -323,7 +322,7 @@
     t.preguntas.forEach(function (p) { if (p.src) nReales++; });
   });
   $("chipTotal").textContent = nTotal + " preguntas";
-  $("simCount").textContent = "20 de " + nReales + " preguntas reales · nota tipo examen";
-  $("todasCount").textContent = nTotal + " preguntas de todos los temas mezcladas";
+  $("simCount").textContent = "20 preguntas de exámenes y tests de clase (hay " + nReales + ")";
+  $("todasCount").textContent = nTotal + " preguntas mezcladas, sin límite";
   renderHome();
 })();
