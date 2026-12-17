@@ -79,11 +79,11 @@ const EXTRA = [
    "Utilidad del gesto.",
    "Posición del stick.",
    "Empuñadura.",
-   "Fluidez del gesto.",
+   "Fases del gesto.",
    "Posición del cuerpo."
   ],
-  "a": 0,
-  "exp": ""
+  "a": 1,
+  "exp": "Los 5 puntos son empuñadura, posición del cuerpo, posición de la bola, fases del gesto y utilidad."
  },
  {
   "id": "X07",

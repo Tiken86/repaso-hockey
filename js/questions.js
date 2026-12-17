@@ -540,7 +540,7 @@ const TEMAS = [
     "icono": "⚡",
     "desc": "Empuñaduras, posición, conducción, pases, recepción y definición.",
     "estudio": [
-      "<b>5 puntos para la corrección del gesto técnico</b>: empuñadura, posición del cuerpo, posición del stick, posición de la bola y fluidez del gesto. (La 'utilidad' NO es uno de ellos.)",
+      "<b>5 puntos para la corrección del gesto técnico</b>: empuñadura, posición del cuerpo, posición de la bola, fases del gesto y utilidad.",
       "Empuñaduras: <b>aplauso</b> (V del pulgar-índice con el canto interior), <b>reloj</b> (V de la mano izq. sobre la parte curva) y <b>sartén</b> (V con la parte plana). Las intermedias combinan las 3.",
       "Posición básica sin bola: espalda recta, rodillas semiflexionadas, <b>mano izquierda arriba</b> y derecha abajo cerca de la mitad del stick, stick separado del cuerpo.",
       "Conducción de <b>control</b> (manos separadas, CDG bajo, bola en contacto) · <b>velocidad</b> (bola adelantada, CDG alto) · <b>protección/escape</b> (1º el cuerpo protege la bola, 2º escape al espacio) · <b>3D</b> (empuñadura aplauso+sartén, bola aérea).",
@@ -558,10 +558,10 @@ const TEMAS = [
           "Empuñadura",
           "Utilidad del gesto",
           "Posición de la bola",
-          "Fluidez del gesto"
+          "Fases del gesto"
         ],
-        "a": 2,
-        "exp": "Los 5 puntos son empuñadura, posición del cuerpo, posición del stick, posición de la bola y fluidez. La 'utilidad' no es un punto de corrección."
+        "a": 0,
+        "exp": "Los 5 puntos son empuñadura, posición del cuerpo, posición de la bola, fases del gesto y utilidad. La posición del stick no es uno de ellos."
       },
       {
         "q": "Vas a colocar a un jugador en la postura básica sin bola. ¿Cómo deben ir las manos?",
